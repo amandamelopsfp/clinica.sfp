@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eaf8f0">
+    <title>Identificação do paciente · Policlínica São Francisco de Paula</title>
+    <style>
+        :root {
+            --green-dark: #0b5a35;
+            --green: #078f47;
+            --green-soft: #d9f1e2;
+            --ink: #123d29;
+            --muted: #547061;
+            --border: #b7ddc6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            background: #eaf8f0;
+            color: var(--ink);
+            font-family: Arial, sans-serif;
+        }
+
+        .page {
+            width: min(100%, 390px);
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0 auto;
+            padding: 16px 15px 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .progress-heading strong {
+            color: var(--green);
+            font-size: 10px;
+        }
+
+        .progress-bars {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .progress-bars span {
+            height: 4px;
+            border-radius: 99px;
+            background: #c9e6d3;
+        }
+
+        .progress-bars span:first-child {
+            background: var(--green);
+        }
+
+        .hero {
+            padding-top: 22px;
+            text-align: center;
+        }
+
+        .hero-icon {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green-soft);
+        }
+
+        .hero-icon svg {
+            width: 68px;
+            height: 68px;
+        }
+
+        h1 {
+            margin: 16px 0 0;
+            color: var(--green-dark);
+            font-size: 20px;
+            line-height: 1.25;
+        }
+
+        .description {
+            max-width: 290px;
+            margin: 12px auto 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .notice {
+            margin-top: 22px;
+            padding: 13px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            border-radius: 16px;
+            background: #fff;
+        }
+
+        .notice svg {
+            width: 17px;
+            height: 17px;
+            flex: 0 0 auto;
+            margin-top: 1px;
+            color: var(--green);
+        }
+
+        .notice strong {
+            display: block;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .notice p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .actions {
+            margin-top: 12px;
+            display: grid;
+            gap: 11px;
+        }
+
+        .action {
+            min-height: 64px;
+            padding: 10px 13px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            border: 1px solid transparent;
+            border-radius: 14px;
+            text-decoration: none;
+            transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .action:hover {
+            transform: translateY(-1px);
+        }
+
+        .action:focus-visible {
+            outline: 3px solid #65c58b;
+            outline-offset: 3px;
+        }
+
+        .action-primary {
+            background: #078f47;
+            color: #fff;
+            box-shadow: 0 5px 14px rgba(0, 100, 48, 0.14);
+        }
+
+        .action-primary:hover {
+            background: #067d3e;
+        }
+
+        .action-secondary {
+            border-color: var(--border);
+            background: #fff;
+            color: var(--green-dark);
+        }
+
+        .action-secondary:hover {
+            background: #f7fcf8;
+        }
+
+        .action-icon {
+            width: 20px;
+            height: 20px;
+            flex: 0 0 auto;
+        }
+
+        .action-copy {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .action-copy strong,
+        .action-copy small {
+            display: block;
+        }
+
+        .action-copy strong {
+            font-size: 14px;
+            line-height: 1.25;
+        }
+
+        .action-copy small {
+            margin-top: 3px;
+            font-size: 10px;
+            line-height: 1.3;
+            opacity: 0.9;
+        }
+
+        .chevron {
+            width: 14px;
+            height: 14px;
+            flex: 0 0 auto;
+        }
+
+        .tagline {
+            margin: 18px 0 22px;
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            border-top: 1px solid #cce5d5;
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        footer svg {
+            width: 14px;
+            height: 14px;
+            flex: 0 0 auto;
+            color: var(--green);
+        }
+
+        @media (max-height: 680px) {
+            .hero {
+                padding-top: 14px;
+            }
+
+            .hero-icon {
+                width: 82px;
+                height: 82px;
+            }
+
+            .hero-icon svg {
+                width: 58px;
+                height: 58px;
+            }
+
+            .notice {
+                margin-top: 16px;
+            }
+
+            .tagline {
+                margin: 12px 0 14px;
+            }
+        }
+
+        @media (orientation: landscape) {
+            .page {
+                width: min(100%, 1400px);
+                min-height: 100dvh;
+                padding: 24px clamp(24px, 4vw, 56px) 18px;
+                display: grid;
+                grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+                grid-template-rows: auto 1fr auto auto;
+                gap: 18px clamp(32px, 5vw, 72px);
+                align-items: center;
+            }
+
+            .page > section:first-child {
+                grid-column: 1 / -1;
+            }
+
+            .hero {
+                grid-column: 1;
+                grid-row: 2 / span 2;
+                align-self: center;
+                padding-top: 0;
+            }
+
+            .hero-icon {
+                width: 82px;
+                height: 82px;
+            }
+
+            .hero-icon svg {
+                width: 58px;
+                height: 58px;
+            }
+
+            .notice {
+                grid-column: 2;
+                grid-row: 2;
+                margin-top: 0;
+            }
+
+            .actions {
+                grid-column: 2;
+                grid-row: 3;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                margin-top: 0;
+            }
+
+            .tagline {
+                grid-column: 1;
+                grid-row: 3;
+                align-self: end;
+                margin: 0;
+            }
+
+            footer {
+                grid-column: 1 / -1;
+                grid-row: 4;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section aria-label="Progresso do atendimento">
+            <div class="progress-heading">
+                <span>Etapa 1 de 4</span>
+                <strong>Identificação</strong>
+            </div>
+            <div class="progress-bars" role="progressbar" aria-label="Etapa 1 de 4" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+                <span></span><span></span><span></span><span></span>
+            </div>
+        </section>
+
+        <section class="hero" aria-labelledby="titulo">
+            <div class="hero-icon" aria-hidden="true">
+                <svg viewBox="0 0 72 72" fill="none">
+                    <rect x="7" y="12" width="46" height="38" rx="7" fill="#fff" stroke="#078f47" stroke-width="2.5"/>
+                    <circle cx="23" cy="27" r="7" fill="#54b47b"/>
+                    <path d="M12 44c1.5-9 20.5-9 22 0" fill="#54b47b"/>
+                    <path d="M36 24h11M36 31h9M36 38h7" stroke="#8cc9a2" stroke-linecap="round" stroke-width="2.5"/>
+                    <circle cx="50" cy="49" r="15" fill="#078f47"/>
+                    <circle cx="48" cy="47" r="7" stroke="#fff" stroke-width="3"/>
+                    <path d="m53 52 6 6" stroke="#fff" stroke-linecap="round" stroke-width="3"/>
+                </svg>
+            </div>
+            <h1 id="titulo">Identificação do paciente</h1>
+            <p class="description">Escolha uma opção para conferir ou criar seu cadastro.</p>
+        </section>
+
+        <section class="notice" aria-label="Orientação">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 9v4M10 6.5h.01" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+            </svg>
+            <div>
+                <strong>Já tem cadastro na clínica?</strong>
+                <p>Informe seu nome e CPF para conferir os dados no cartão. Se for seu primeiro atendimento, faça um novo cadastro.</p>
+            </div>
+        </section>
+
+        <nav class="actions" aria-label="Escolha uma opção">
+            <a class="action action-primary" href="fotos/consultar.html">
+                <svg class="action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M13.5 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="m11 13 8.5-8.5a1.8 1.8 0 0 1 2.5 2.5L13.5 15.5 10 16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <span class="action-copy">
+                    <strong>Conferir meus dados</strong>
+                    <small>Informe apenas nome e CPF</small>
+                </span>
+                <svg class="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+
+            <a class="action action-secondary" href="fotos/identidade.html">
+                <svg class="action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="9" cy="7" r="3" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M3.5 19c.5-4 2.3-6 5.5-6 1.7 0 3 .5 4 1.5M18 13v8M14 17h8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+                </svg>
+                <span class="action-copy">
+                    <strong>Realizar novo cadastro</strong>
+                    <small>É minha primeira vez na clínica</small>
+                </span>
+                <svg class="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+        </nav>
+
+        <p class="tagline">Seu primeiro atendimento começa aqui!</p>
+
+        <footer>
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9 8v4M9 5.5h.01" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+            </svg>
+            <span>Precisa de ajuda? Procure nossa recepção.</span>
+        </footer>
+    </main>
+</body>
+</html>
